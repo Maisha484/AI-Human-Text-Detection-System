@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AI / Human Text Detector</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">A</div>
+      <div class="brand-text">
+        <div class="name">AI / Human Text Detector</div>
+        <div class="tagline">Fast, local, privacy-friendly inference</div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button id="btnHealth" class="btn btn-ghost" title="Check backend status">
+        Server Status
+      </button>
+      <button id="btnTheme" class="btn btn-ghost" title="Toggle dark mode">
+        🌙
+      </button>
+      <a class="btn btn-primary" href="http://127.0.0.1:5000/health" target="_blank" rel="noreferrer">
+        API
+      </a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="grid">
+      <div class="card">
+        <div class="card-head">
+          <h1>Analyze your text</h1>
+          <p class="muted">Paste text, upload a .txt file, or try samples. For best results, use 80+ words.</p>
+        </div>
+
+        <div class="toolbar">
+          <label class="file">
+            <input id="fileInput" type="file" accept=".txt" />
+            <span class="btn btn-ghost">Upload .txt</span>
+          </label>
+
+          <div class="spacer"></div>
+
+          <button id="btnSampleHuman" class="btn btn-ghost">Sample (Human)</button>
+          <button id="btnSampleAI" class="btn btn-ghost">Sample (AI)</button>
+          <button id="btnClear" class="btn btn-ghost">Clear</button>
+        </div>
+
+        <textarea id="inputText" placeholder="Paste your text here..."></textarea>
+
+        <div class="meta">
+          <div class="pill"><span id="wordCount">0</span> words</div>
+          <div class="pill"><span id="charCount">0</span> chars</div>
+          <div class="pill">Tip: longer text = better</div>
+        </div>
+
+        <div class="cta">
+          <button id="btnAnalyze" class="btn btn-primary btn-big">
+            <span class="spinner" id="spinner" aria-hidden="true"></span>
+            Analyze
+          </button>
+          <button id="btnCopy" class="btn btn-ghost">Copy Result</button>
+          <button id="btnDownload" class="btn btn-ghost">Download Report</button>
+        </div>
+
+        <div id="alert" class="alert hidden"></div>
+      </div>
+
+      <aside class="card">
+        <div class="card-head">
+          <h2>Result</h2>
+          <p class="muted">Prediction + confidence. Store your last 5 analyses locally.</p>
+        </div>
+
+        <div class="result">
+          <div class="badge" id="labelBadge">—</div>
+
+          <div class="meter">
+            <div class="meter-top">
+              <div class="meter-title">AI probability</div>
+              <div class="meter-value" id="aiProb">—</div>
+            </div>
+            <div class="bar">
+              <div class="bar-fill" id="barFill" style="width:0%"></div>
+            </div>
+            <div class="meter-foot muted">
+              <span id="humanProb">—</span>
+              <span>Human probability</span>
+            </div>
+          </div>
+
+          <div class="stats">
+            <div class="stat">
+              <div class="stat-k">Words</div>
+              <div class="stat-v" id="rWords">—</div>
+            </div>
+            <div class="stat">
+              <div class="stat-k">Chars</div>
+              <div class="stat-v" id="rChars">—</div>
+            </div>
+            <div class="stat">
+              <div class="stat-k">Sentences</div>
+              <div class="stat-v" id="rSents">—</div>
+            </div>
+          </div>
+        </div>
+
+        <hr class="sep"/>
+
+        <div class="history">
+          <div class="history-head">
+            <h3>History</h3>
+            <button id="btnClearHistory" class="btn btn-ghost btn-sm">Clear</button>
+          </div>
+          <div id="historyList" class="history-list muted">No history yet.</div>
+        </div>
+
+        <div class="footer muted">
+          <div>⚠️ Not perfect. Short texts can be misclassified.</div>
+          <div>Runs locally (your text stays on your machine).</div>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
